@@ -22,3 +22,32 @@ test('Verify Home checkbox selects all child checkboxes', async ({page}) => {
     await expect(page.getByRole('checkbox', {name: 'Downloads'})).toBeChecked();
 
 });
+
+
+test ('Verify Home checkbox deselects all children checkboxes', async ({page}) => {
+    await page.goto('https://demoqa.com/checkbox');
+
+    // expand home folder
+    await page.locator('.rc-tree-switcher').first().click();
+
+    // expand documents folder
+    const documentsNode = page.locator('.rc-tree-treenode').filter({ hasText: 'Documents' });
+    await documentsNode.locator('.rc-tree-switcher').click();
+
+    // select and then deselect Home
+    await page.getByRole('checkbox', {name: 'Home'}).check();
+    await page.getByRole('checkbox', {name: 'Home'}).uncheck();
+
+    // verify all checkboxes are unchecked
+    await expect(page.getByRole('checkbox', { name: 'Home' })).not.toBeChecked();  
+    await expect(page.getByRole('checkbox', {name: 'Desktop'})).not.toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'Documents'})).not.toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'WorkSpace'})).not.toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'Office'})).not.toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'Downloads'})).not.toBeChecked();
+
+
+
+
+
+})

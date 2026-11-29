@@ -62,7 +62,7 @@ test('Verify Full Name rejects whitespace-only input', async({page}) =>{
   await page.goto('https://demoqa.com/text-box');
   
   await page.getByPlaceholder('Full Name').fill(' ');
-  await page.getByRole('button', {name: Submit}).click();
+  await page.getByRole('button', {name: 'Submit'}).click();
 
   // verify that empty name output is not displayed
   await expect(page.locator('#name')).not.toBeVisible();

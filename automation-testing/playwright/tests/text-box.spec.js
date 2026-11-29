@@ -68,3 +68,18 @@ test('Verify Full Name rejects whitespace-only input', async({page}) =>{
   await expect(page.locator('#name')).not.toBeVisible();
 
 });
+
+
+test('Verify the Full Name Field When Entering a Symbol', async({page}) => {
+  await page.goto('https://demoqa.com/text-box');
+
+  // enter a symbol in the Full Name field
+  await page.getByPlaceholder('Full Name').fill('+');
+
+  // submit the form
+  await page.getByRole('button', {name: 'Submit'}).click();
+
+  // verify the form does not accept the symbol-only input
+  await expect(page.locator('#name')).not.toBeVisible();
+
+});

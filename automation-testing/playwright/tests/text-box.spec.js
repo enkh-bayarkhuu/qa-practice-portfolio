@@ -58,7 +58,8 @@ test('Verify email format', async({page}) =>{
 });
 
 
-test('Verify Full Name rejects whitespace-only input', async({page}) =>{
+//  bug: DemoQA accepts whitespace-only Full Name
+test.fail('Verify Full Name rejects whitespace-only input', async({page}) =>{
   await page.goto('https://demoqa.com/text-box');
   
   await page.getByPlaceholder('Full Name').fill(' ');
@@ -69,8 +70,8 @@ test('Verify Full Name rejects whitespace-only input', async({page}) =>{
 
 });
 
-
-test('Verify the Full Name Field When Entering a Symbol', async({page}) => {
+//  bug: DemoQA accepts symbol-only Full Name
+test.fail('Verify the Full Name Field When Entering a Symbol', async({page}) => {
   await page.goto('https://demoqa.com/text-box');
 
   // enter a symbol in the Full Name field

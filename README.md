@@ -1,33 +1,42 @@
 # qa-practice-portfolio
-Manual QA testing practice, including test cases, bug reports, and software testing documentation :)
+Manual + automation QA practice portfolio — test cases, bug reports, API testing, and Playwright tests :)
 
 ## About This Project
 
-This repository documents my journey learning manual QA testing. I'll use it to practise writing test cases, exploring different testing scenarios, documenting bugs, and keeping track of what I learn along the way.
+This repository is where I’m building practical QA skills. It started with manual testing (test cases, bug reports, exploratory testing) and has grown to include API testing with Postman and automated tests with Playwright.
 
-I'm building this portfolio to develop practical QA skills, gain experience with testing tools and techniques, and better understand how software testing works in real-world situations.
+I’m using it to practise writing clear documentation, exploring different testing approaches, and slowly adding automation so I can understand both sides of software quality.
 
 ## Objectives
-
-- Practise writing clear and structured test cases.
-- Explore different testing scenarios.
-- Learn how to identify, document, and report potential bugs.
-- Record test results and compare actual behavior with expected results.
-- Explore tools and techniques used in software quality assurance.
+ 
+- Write clear, structured test cases and bug reports
+- Practise functional, exploratory, and API testing
+- Document expected vs actual results and edge cases
+- Learn test automation with Playwright (JavaScript)
+- Get more comfortable with tools used in real QA work
 
 ## Portfolio Sections
 
-- **API Testing:** Test cases and results using Postman and JSONPlaceholder.
-- **DemoQA:** Manual testing practice, including test cases and bug reports.
-- **Exploratory Testing:** Issues and unexpected behavior found while using real-world apps, websites, and devices.
+- **API Testing:** Test cases and results using Postman (JSONPlaceholder and Postman Echo)
+- **DemoQA:** Manual testing practice with test cases and bug reports
+- **Exploratory Testing:** Issues and unexpected behaviour found while using real apps, websites, and devices
+- **Automation Testing:** — Playwright (JavaScript) tests for DemoQA pages (Text Box, Check Box, and more)
 
 ## Tools & Platforms
 
-- **DemoQA:** Practising manual testing using a demo website.
-- **Postman:** Practising API testing by sending requests and checking response status codes and data.
-- **Notion:** Organizing test cases, tracking test results, documenting bugs, and keeping learning notes.
-- **GitHub:** Organizing and sharing my testing portfolio.
+- **Playwright** — Browser automation (JavaScript)
+- **Postman** — API testing (GET, POST, PATCH, headers, different body formats)
+- **DemoQA** — Manual and automated testing practice
+- **Git & GitHub** — Version control and sharing the portfolio
+- **Notion** — Organizing test cases, results, and notes
 
+## How to Run the Playwright Tests
+
+```bash
+npm install                             # Install dependencies
+npx playwright test                     # Run all tests
+npx playwright test --project=chromium  # Run Chromium tests
+npx playwright show-report              # View HTML report
+```
 ## Progress
-
-This project is a work in progress. I'll continue adding test cases, bug reports, and testing observations as I learn.
+This is still a work in progress. I’m continuing to add more test cases, bug reports, and automated tests as I learn.

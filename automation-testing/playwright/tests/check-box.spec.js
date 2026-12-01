@@ -45,9 +45,24 @@ test ('Verify Home checkbox deselects all children checkboxes', async ({page}) =
     await expect(page.getByRole('checkbox', {name: 'WorkSpace'})).not.toBeChecked();
     await expect(page.getByRole('checkbox', {name: 'Office'})).not.toBeChecked();
     await expect(page.getByRole('checkbox', {name: 'Downloads'})).not.toBeChecked();
-
-
-
-
-
 })
+
+test ('Verify Desktop selection only', async ({page}) =>{
+    page.goto('https://demoqa.com/checkbox');
+
+    // expand home folder
+    await page.locator('.rc-tree-switcher').first().click();
+
+    // select desktop
+    await page.getByRole('checkbox', {name: 'Desktop'}).check();
+
+    // verify desktop is checked
+    await expect(page.getByRole('checkbox', {name: 'Desktop'})).toBeChecked();
+
+    // verify home is partially selected
+    await expect(page.getByRole('checkbox', { name: 'Home' })).toBeChecked({ indeterminate: true });
+    
+    // verify other children remain unchecked
+    await expect(page.getByRole('checkbox', {name: 'Documents'})).not.toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'Downloads'})).not.toBeChecked();
+});

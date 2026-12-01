@@ -1,4 +1,7 @@
 # qa-practice-portfolio
+
+[![Playwright Tests](https://github.com/enkh-bayarkhuu/qa-practice-portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/enkh-bayarkhuu/qa-practice-portfolio/actions/workflows/playwright.yml)
+
 Manual + automation QA practice portfolio — test cases, bug reports, API testing, and Playwright tests :)
 
 ## About This Project
@@ -33,10 +36,12 @@ I’m using it to practise writing clear documentation, exploring different test
 ## How to Run the Playwright Tests
 
 ```bash
+cd automation-testing/playwright 
 npm install                             # Install dependencies
 npx playwright test                     # Run all tests
 npx playwright test --project=chromium  # Run Chromium tests
 npx playwright show-report              # View HTML report
 ```
+
 ## Progress
 This is still a work in progress. I’m continuing to add more test cases, bug reports, and automated tests as I learn.

@@ -33,15 +33,7 @@ I’m using it to practise writing clear documentation, exploring different test
 - **Git & GitHub** — Version control and sharing the portfolio
 - **Notion** — Organizing test cases, results, and notes
 
-## How to Run the Playwright Tests
-
-```bash
-cd automation-testing/playwright 
-npm install                             # Install dependencies
-npx playwright test                     # Run all tests
-npx playwright test --project=chromium  # Run Chromium tests
-npx playwright show-report              # View HTML report
-```
+ 
 
 ## Progress
 This is still a work in progress. I’m continuing to add more test cases, bug reports, and automated tests as I learn.

@@ -106,3 +106,33 @@ test('Verify deselecting one child does not affect other children', async ({page
 
 });
 
+test('Verify rapid clicks toggle checkbox state correctly', async ({ page }) => {
+    await page.goto('https://demoqa.com/checkbox'); 
+
+    const homeCheckbox = page.getByRole('checkbox', {name: 'Home' });
+
+    // rapidly click Home 5 times
+
+    // click 1: Select Home
+    await homeCheckbox.click();
+    await expect(homeCheckbox).toBeChecked();
+
+    // click 2: Deselect Home
+    await homeCheckbox.click();
+    await expect(homeCheckbox).not.toBeChecked();
+
+    // click 3: Select Home
+    await homeCheckbox.click();
+    await expect(homeCheckbox).toBeChecked();
+
+    // click 4: Deselect Home
+    await homeCheckbox.click();
+    await expect(homeCheckbox).not.toBeChecked();
+
+    // click 5: Select Home
+    await homeCheckbox.click();
+    await expect(homeCheckbox).toBeChecked();
+
+
+});
+

@@ -66,3 +66,20 @@ test ('Verify Desktop selection only', async ({page}) =>{
     await expect(page.getByRole('checkbox', {name: 'Documents'})).not.toBeChecked();
     await expect(page.getByRole('checkbox', {name: 'Downloads'})).not.toBeChecked();
 });
+
+test('Verify clicking Home checkbox twice returns it to unchecked state', async ({page})=>{
+    page.goto('https://demoqa.com/checkbox');
+
+    // Click Home checkbox
+    const homeCheckbox =  page.getByRole('checkbox', {name: 'Home'});
+
+    await homeCheckbox.click();
+
+    // Click Home checkbox again
+    await homeCheckbox.click();
+
+    await expect(homeCheckbox).not.toBeChecked();
+
+
+
+});

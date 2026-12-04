@@ -136,3 +136,31 @@ test('Verify rapid clicks toggle checkbox state correctly', async ({ page }) => 
 
 });
 
+
+test('Verify selecting Documents folder only affects its children and Home', async ({page}) =>{
+    await page.goto('https://demoqa.com/checkbox'); 
+
+    // expand home folder
+    await page.locator('.rc-tree-switcher').first().click(); 
+
+    // expand documents folder
+    const documentsNode = page.locator('.rc-tree-treenode').filter({ hasText: 'Documents' });
+    await documentsNode.locator('.rc-tree-switcher').click();
+
+    // select documents
+    await page.getByRole('checkbox', {name: 'Documents'}).check();
+    
+    // verify documents and its children are checked
+    await expect(page.getByRole('checkbox', {name : 'Documents'})).toBeChecked(); 
+    await expect(page.getByRole('checkbox', {name : 'WorkSpace'})).toBeChecked(); 
+    await expect(page.getByRole('checkbox', {name : 'Office'})).toBeChecked();
+
+    // verify home is partially selected
+    await expect(page.getByRole('checkbox', { name: 'Home' })).toBeChecked({ indeterminate: true });
+
+    // verify unrelated children remain unchecked
+    await expect(page.getByRole('checkbox', {name : 'Desktop'})).not.toBeChecked(); 
+    await expect(page.getByRole('checkbox', {name : 'Downloads'})).not.toBeChecked(); 
+
+});
+

@@ -164,3 +164,25 @@ test('Verify selecting Documents folder only affects its children and Home', asy
 
 });
 
+
+test('Verify selecting all children individually checks the Home folder', async ({page}) =>{
+    await page.goto('https://demoqa.com/checkbox'); 
+
+    // expand home folder
+    await page.locator('.rc-tree-switcher').first().click(); 
+
+    // select Desktop, Documents, and Downloads
+    await page.getByRole('checkbox', {name: 'Desktop'}).check();
+    await page.getByRole('checkbox', {name: 'Documents'}).check();
+    await page.getByRole('checkbox', {name: 'Downloads'}).check();
+
+    // verify all children are checked
+    await expect(page.getByRole('checkbox', {name: 'Desktop'})).toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'Documents'})).toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'Downloads'})).toBeChecked();
+
+    // verify home is fully checked
+    await expect(page.getByRole('checkbox', {name: 'Home'})).toBeChecked();
+
+
+});

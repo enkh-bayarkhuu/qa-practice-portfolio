@@ -186,3 +186,36 @@ test('Verify selecting all children individually checks the Home folder', async 
 
 
 });
+
+
+test('Verify selecting Home after partial selection checks all children', async ({page}) =>{
+    await page.goto('https://demoqa.com/checkbox'); 
+
+    // expand home folder
+    await page.locator('.rc-tree-switcher').first().click(); 
+
+    // expand documents folder
+    const documentsNode = page.locator('.rc-tree-treenode').filter({hasText: 'Documents'});
+    await documentsNode.locator('.rc-tree-switcher').click();
+
+    // select Desktop
+    await page.getByRole('checkbox', {name: 'Desktop'}).check();
+
+    // verify Home is partially selected
+    await expect(page.getByRole('checkbox', { name: 'Home' })).toBeChecked({ indeterminate: true });
+
+    // select Home
+    await page.getByRole('checkbox', {name: 'Home'}).check();
+
+    // verify Home is fully checked
+    await expect(page.getByRole('checkbox', {name: 'Home'})).toBeChecked();
+
+    // verify every child is checked
+    await expect(page.getByRole('checkbox', {name: 'Desktop'})).toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'Documents'})).toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'WorkSpace'})).toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'Office'})).toBeChecked();
+    await expect(page.getByRole('checkbox', {name: 'Downloads'})).toBeChecked();
+
+
+});

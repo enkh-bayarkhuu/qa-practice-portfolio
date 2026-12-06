@@ -28,3 +28,16 @@ test('Verify No radio button is disabled', async ({page}) => {
     await expect(page.getByRole('radio', {name: 'No'})).toBeDisabled();
 });
 
+
+
+test('Verify No radio button is selectable', async ({page}) => {
+    test.fail(); // expected failure: No is disabled on DemoQA
+
+    await page.goto('https://demoqa.com/radio-button');
+
+    const noRadio = page.getByRole('radio', {name: 'No'});
+
+    await expect(noRadio).toBeEnabled();
+    await noRadio.check();
+    await expect(noRadio).toBeChecked();
+});

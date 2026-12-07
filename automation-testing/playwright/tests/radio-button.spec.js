@@ -174,3 +174,35 @@ test('Verify result updates after multiple selections', async ({page}) => {
     await expect(page.locator('.text-success')).toHaveText('Yes');
 
 });
+
+
+
+test('Click Yes via label click', async ({page}) => {
+    await page.goto('https://demoqa.com/radio-button'); 
+
+    // select yes via label click
+    await page.getByLabel('Yes').check();
+
+    //verify yes is selected
+    await expect(page.getByLabel('Yes')).toBeChecked();
+    await expect(page.locator('.text-success')).toHaveText('Yes');
+});
+
+
+test('Space key selects a focused radio', async ({page}) => {
+   await page.goto('https://demoqa.com/radio-button'); 
+   
+   const impressiveRadio = page.getByRole('radio', {name: 'Impressive'});
+
+   // focus on impressive radio button
+   await impressiveRadio.focus();
+
+   // press on space
+   await page.keyboard.press('Space');
+   
+   // verify impressive is selected
+   await expect(impressiveRadio).toBeChecked();
+   await expect(page.locator('.text-success')).toHaveText('Impressive');
+ 
+});
+

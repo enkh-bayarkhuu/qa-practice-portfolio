@@ -82,3 +82,95 @@ test ('Verify selection result updates correctly', async ({page}) => {
 
 
 });
+
+
+test('Verify ArrowRight moves selection to Impressive', async ({page}) => {
+    await page.goto('https://demoqa.com/radio-button');
+
+    const yesRadio = page.getByRole('radio', {name: 'Yes'});
+    const impressiveRadio = page.getByRole('radio', {name: 'Impressive'});
+
+    // select yes first
+    await yesRadio.check();
+    // focus yes
+    await yesRadio.focus();
+
+    // press ArrowRight
+    await page.keyboard.press('ArrowRight');
+
+    // verify impressive is selected
+    await expect(impressiveRadio).toBeChecked();
+
+    // verify yes is no longer selected
+    await expect(yesRadio).not.toBeChecked();
+});
+
+
+test('Verify selecting Impressive initially', async ({page}) => {
+    await page.goto('https://demoqa.com/radio-button'); 
+
+    const impressiveRadio = page.getByRole('radio', {name: 'Impressive'});
+
+    // select impressive
+    await impressiveRadio.check();
+
+    // verify impressive selection
+    await expect(impressiveRadio).toBeChecked();
+    await expect(page.getByText('You have selected Impressive')).toBeVisible();
+
+
+});
+
+
+test ('Verify no radio button is selected initially', async ({page}) => {
+    await page.goto('https://demoqa.com/radio-button'); 
+
+    // verify no selection is made initially
+    await expect(page.getByRole('radio', {name: 'Yes'})).not.toBeChecked();
+    await expect(page.getByRole('radio', {name: 'Impressive'})).not.toBeChecked();
+    await expect(page.getByRole('radio', {name: 'No'})).not.toBeChecked(); 
+
+    // verify no text appears
+    await expect(page.getByText('You have selected Yes')).not.toBeVisible();
+    
+    await expect(page.getByText('You have selected Impressive')).not.toBeVisible();
+});
+
+
+test ('Verify ArrowLeft moves selection to Yes', async ({page}) => {
+    await page.goto('https://demoqa.com/radio-button'); 
+
+    const yesRadio = page.getByRole('radio', {name: 'Yes'});
+    const impressiveRadio = page.getByRole('radio', {name: 'Impressive'});
+
+    // select impressive and focus on impressive
+    await impressiveRadio.check();
+    await impressiveRadio.focus();
+
+    // press on left arrow
+    await page.keyboard.press('ArrowLeft');
+
+    // verify yes is selected, other buttons are not
+    await expect(yesRadio).toBeChecked();
+    await expect(impressiveRadio).not.toBeChecked();
+    await expect(page.getByRole('radio', {name: 'No'})).not.toBeChecked();
+
+});
+
+
+test('Verify result updates after multiple selections', async ({page}) => {
+    await page.goto('https://demoqa.com/radio-button'); 
+
+    // select yes and verify the selection
+    await page.getByRole('radio', {name: 'Yes'}).check();
+    await expect(page.locator('.text-success')).toHaveText('Yes');
+
+    // select impressive and verify the selection
+    await page.getByRole('radio', {name: 'Impressive'}).check();
+    await expect(page.locator('.text-success')).toHaveText('Impressive');
+
+    // select yes and verify the selection
+    await page.getByRole('radio', {name: 'Yes'}).check();
+    await expect(page.locator('.text-success')).toHaveText('Yes');
+
+});

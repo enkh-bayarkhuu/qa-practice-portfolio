@@ -27,6 +27,22 @@ This folder contains my practice projects as I learn automated testing using Pla
 - Selecting Documents folder only affects its children and Home
 - Selecting all children individually checks the Home folder
 - Selecting Home after a partial selection checks all children
+
+### Radio Button (DemoQA)
+- Selecting Yes successfully checks the radio button
+- Selecting Impressive deselects Yes
+- Verifying No radio button is disabled
+- Attempting to select disabled No radio button (expected failure)
+- Switching between Yes and Impressive multiple times
+- Verifying selection result messages update correctly
+- Selecting Impressive as the initial choice
+- Verifying no radio button is selected by default
+- ArrowRight moves selection from Yes to Impressive
+- ArrowLeft moves selection from Impressive to Yes
+- Verifying result messages update after multiple selections
+- Selecting Yes using its associated label
+- Pressing Space selects a focused radio button
+
   
 ## How to run the tests
 

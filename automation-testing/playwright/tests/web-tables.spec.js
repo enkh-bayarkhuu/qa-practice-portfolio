@@ -53,3 +53,29 @@ test('Verify empty form submission does not add a record', async ({page}) => {
     await expect(page.getByPlaceholder('Salary')).toHaveAttribute('required', '');
     await expect(page.getByPlaceholder('Department')).toHaveAttribute('required', '')
 });
+
+
+test('Verify name fields reject numeric characters', async ({page}) => {
+
+    test.fail();
+    await page.goto('https://demoqa.com/webtables');
+
+    await page.getByRole('button', {name: 'Add'}).click();
+
+    // fill in registration form with invalid names
+    await page.getByPlaceholder('First Name').fill('12');
+    await page.getByPlaceholder('Last Name').fill('3');
+    await page.getByPlaceholder('name@example.com').fill('adam123@yahoo.com');
+    await page.getByPlaceholder('Age').fill('25');
+    await page.getByPlaceholder('Salary').fill('45000');
+    await page.getByPlaceholder('Department').fill('Science');
+
+    // submit form
+    await page.getByRole('button', {name: 'Submit'}).click();
+
+    // verify record was not added
+    const invalidNameRow = page.locator('tbody tr').filter({hasText: 'adam123@yahoo.com'});
+
+    await expect(invalidNameRow).toHaveCount(0);
+});
+

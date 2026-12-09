@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('Verify Web Tables record submission', async ({page}) => {
     await page.goto('https://demoqa.com/webtables');
-    
+
     await page.getByRole('button', {name: 'Add'}).click();
 
     // fill in registration form
@@ -25,4 +25,31 @@ test('Verify Web Tables record submission', async ({page}) => {
     await expect(adamRow).toContainText('45000');
     await expect(adamRow).toContainText('Science');
 
+});
+
+
+test('Verify empty form submission does not add a record', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
+
+    // count existing data rows (excluding header)
+    const initialRowCount = await page.locator('tbody tr').count();
+
+    await page.getByRole('button', {name: 'Add'}).click();
+
+    // submit empty form
+    await page.getByRole('button', {name: 'Submit'}).click();
+
+    // modal stays open
+    await expect(page.getByRole('dialog')).toBeVisible();
+
+    // no new data row is added
+    await expect(page.locator('tbody tr')).toHaveCount(initialRowCount);
+
+    // fields are required
+    await expect(page.getByPlaceholder('First Name')).toHaveAttribute('required', '');
+    await expect(page.getByPlaceholder('Last Name')).toHaveAttribute('required', '');
+    await expect(page.getByPlaceholder('Age')).toHaveAttribute('required', '');
+    await expect(page.getByPlaceholder('name@example.com')).toHaveAttribute('required', '');
+    await expect(page.getByPlaceholder('Salary')).toHaveAttribute('required', '');
+    await expect(page.getByPlaceholder('Department')).toHaveAttribute('required', '')
 });

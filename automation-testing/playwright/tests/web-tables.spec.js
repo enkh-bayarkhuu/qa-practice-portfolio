@@ -116,3 +116,14 @@ test('Verify searching by the first name', async ({page}) => {
 
 });
 
+test('Verify search with no matching results', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
+
+    // type non existent name 
+    await page.getByPlaceholder('Type to search').fill("Adam");
+
+    // verify no results are displayed
+    await expect(page.locator('tbody tr')).toHaveCount(0);  
+});
+
+

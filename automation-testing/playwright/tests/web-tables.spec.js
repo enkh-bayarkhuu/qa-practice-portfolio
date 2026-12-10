@@ -127,3 +127,22 @@ test('Verify search with no matching results', async ({page}) => {
 });
 
 
+test('Verify clearing the search shows all names', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
+
+    // count initial records
+    const initialRowCount = await page.locator('tbody tr').count();
+
+    // search a name
+    await page.getByPlaceholder('Type to search').fill("Kierra");
+
+    // verify filtered result
+    await expect(page.locator('tbody tr')).toHaveCount(1);  
+    await expect(page.locator('tbody tr').filter({hasText: 'Kierra'})).toBeVisible();
+
+    // clear search
+    await page.getByPlaceholder('Type to search').clear();
+    
+    // verify all records return
+    await expect(page.locator('tbody tr')).toHaveCount(initialRowCount);
+});

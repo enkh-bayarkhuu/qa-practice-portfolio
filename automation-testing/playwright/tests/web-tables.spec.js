@@ -79,3 +79,27 @@ test('Verify name fields reject numeric characters', async ({page}) => {
     await expect(invalidNameRow).toHaveCount(0);
 });
 
+
+test('Verify email fields rejects invalid email format', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
+
+    await page.getByRole('button', {name: 'Add'}).click();
+    
+    const emailField = page.getByPlaceholder('name@example.com');
+
+    // fill in registration form with an invalid email
+    await page.getByPlaceholder('First Name').fill('Adam');
+    await page.getByPlaceholder('Last Name').fill('Smith');
+    await page.getByPlaceholder('name@example.com').fill('adam123');
+    await page.getByPlaceholder('Age').fill('25');
+    await page.getByPlaceholder('Salary').fill('45000');
+    await page.getByPlaceholder('Department').fill('Science');
+
+    // submit the form
+    await page.getByRole('button', {name: 'Submit'}).click();
+
+    // verify that the email field rejects the invalid format
+    await expect.poll(() => emailField.evaluate(input => input.validity.patternMismatch)).toBe(true);
+
+});
+

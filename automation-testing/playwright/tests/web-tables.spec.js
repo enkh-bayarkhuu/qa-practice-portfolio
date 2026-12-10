@@ -103,3 +103,16 @@ test('Verify email fields rejects invalid email format', async ({page}) => {
 
 });
 
+test('Verify searching by the first name', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
+
+    // type first name
+    await page.getByPlaceholder('Type to search').fill("Kierra");
+
+    // verify the result
+    await expect(page.locator('tbody tr')).toHaveCount(1);  
+    const kierraRow = page.locator('tbody tr').filter({hasText: 'Kierra'});
+    await expect(kierraRow).toBeVisible();
+
+});
+

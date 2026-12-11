@@ -146,3 +146,29 @@ test('Verify clearing the search shows all names', async ({page}) => {
     // verify all records return
     await expect(page.locator('tbody tr')).toHaveCount(initialRowCount);
 });
+
+
+test('Verify users can delete all records', async ({page}) => {
+
+    test.fail();   // known defect
+
+    await page.goto('https://demoqa.com/webtables');
+
+    const emails = ['cierra@example.com', 'alden@example.com','kierra@example.com'];
+
+    for (const email of emails) {
+        const row = page.locator('tbody tr').filter({hasText: email});
+
+        // delete record
+        await row.getByTitle('Delete').click();
+        
+        // verify record is deleted
+        await expect(row).toHaveCount(0);
+    }
+
+    // verify no records remain
+    await expect(page.locator('tbody tr')).toHaveCount(0);
+
+});
+
+

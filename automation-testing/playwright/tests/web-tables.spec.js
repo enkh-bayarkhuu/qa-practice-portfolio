@@ -184,3 +184,25 @@ test('Verify search is case-insensitive', async ({page}) => {
     await expect(page.locator('tbody tr')).toHaveCount(1);
     await expect(aldenRow).toBeVisible();
 });
+
+
+test("Verify editing an employee's first name", async ({page}) =>{
+    await page.goto('https://demoqa.com/webtables');
+
+    // locate Alden's row using email
+    const aldenRow = page.locator('tbody tr').filter({hasText: 'alden@example.com'});
+
+    // click edit 
+    await aldenRow.getByTitle('Edit').click();
+
+    // update first name
+    await page.getByPlaceholder('First name').fill('Adam');
+
+    // submit changes
+    await page.getByRole('button', {name: 'Submit'}).click();
+    
+    // verify first name was updated
+    await expect(aldenRow.locator('td').nth(0)).toHaveText('Adam');
+
+
+});

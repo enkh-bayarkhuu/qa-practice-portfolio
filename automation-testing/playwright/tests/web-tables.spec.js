@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 
+
 test('Verify Web Tables record submission', async ({page}) => {
     await page.goto('https://demoqa.com/webtables');
 
@@ -52,11 +53,11 @@ test('Verify empty form submission does not add a record', async ({page}) => {
     await expect(page.getByPlaceholder('name@example.com')).toHaveAttribute('required', '');
     await expect(page.getByPlaceholder('Salary')).toHaveAttribute('required', '');
     await expect(page.getByPlaceholder('Department')).toHaveAttribute('required', '')
+
 });
 
 
 test('Verify name fields reject numeric characters', async ({page}) => {
-
     test.fail();
     await page.goto('https://demoqa.com/webtables');
 
@@ -75,8 +76,8 @@ test('Verify name fields reject numeric characters', async ({page}) => {
 
     // verify record was not added
     const invalidNameRow = page.locator('tbody tr').filter({hasText: 'adam123@yahoo.com'});
-
     await expect(invalidNameRow).toHaveCount(0);
+
 });
 
 
@@ -103,6 +104,7 @@ test('Verify email fields rejects invalid email format', async ({page}) => {
 
 });
 
+
 test('Verify searching by the first name', async ({page}) => {
     await page.goto('https://demoqa.com/webtables');
 
@@ -116,6 +118,7 @@ test('Verify searching by the first name', async ({page}) => {
 
 });
 
+
 test('Verify search with no matching results', async ({page}) => {
     await page.goto('https://demoqa.com/webtables');
 
@@ -124,6 +127,7 @@ test('Verify search with no matching results', async ({page}) => {
 
     // verify no results are displayed
     await expect(page.locator('tbody tr')).toHaveCount(0);  
+
 });
 
 
@@ -145,6 +149,7 @@ test('Verify clearing the search shows all names', async ({page}) => {
     
     // verify all records return
     await expect(page.locator('tbody tr')).toHaveCount(initialRowCount);
+
 });
 
 
@@ -171,6 +176,7 @@ test('Verify users can delete all records', async ({page}) => {
 
 });
 
+
 test('Verify search is case-insensitive', async ({page}) => {
     await page.goto('https://demoqa.com/webtables');
 
@@ -183,6 +189,7 @@ test('Verify search is case-insensitive', async ({page}) => {
     // verify search result
     await expect(page.locator('tbody tr')).toHaveCount(1);
     await expect(aldenRow).toBeVisible();
+
 });
 
 
@@ -204,5 +211,28 @@ test("Verify editing an employee's first name", async ({page}) =>{
     // verify first name was updated
     await expect(aldenRow.locator('td').nth(0)).toHaveText('Adam');
 
+});
+
+
+test("Verify editing an employee's email", async ({page}) =>{
+    await page.goto('https://demoqa.com/webtables');
+
+    // locate Cierra's original row
+    const cierraRow = page.locator('tbody tr').filter({hasText: 'cierra@example.com'});
+
+    // click edit
+    await cierraRow.getByTitle('Edit').click();
+
+    // update email
+    await page.getByPlaceholder('name@example.com').fill('adam123@example.com');
+ 
+    // click submit
+    await page.getByRole('button', {name: 'Submit'}).click();
+    
+    // locate updated row using new email
+    const updatedRow = page.locator('tbody tr').filter({ hasText: 'adam123@example.com'});
+
+    // verify updated email
+    await expect(updatedRow.locator('td').nth(3)).toHaveText('adam123@example.com');
 
 });

@@ -161,7 +161,7 @@ test('Verify users can delete all records', async ({page}) => {
 
         // delete record
         await row.getByTitle('Delete').click();
-        
+
         // verify record is deleted
         await expect(row).toHaveCount(0);
     }
@@ -171,4 +171,16 @@ test('Verify users can delete all records', async ({page}) => {
 
 });
 
+test('Verify search is case-insensitive', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
 
+    // search Alden using uppercase letters
+    await page.getByPlaceholder('Type to search').fill('ALDEN');
+
+    // locate Alden's row
+    const aldenRow = page.locator('tbody tr').filter({hasText: 'Alden'});
+
+    // verify search result
+    await expect(page.locator('tbody tr')).toHaveCount(1);
+    await expect(aldenRow).toBeVisible();
+});

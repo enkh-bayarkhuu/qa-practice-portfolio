@@ -268,12 +268,31 @@ test("Verify form rejects duplicate email addresses", async ({page}) =>{
     // no new data row is added
     await expect(page.locator('tbody tr')).toHaveCount(initialRowCount);
 
+});
 
 
+test('Verify cancelling form works', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
 
+    const initialRowCount = await page.locator('tbody tr').count();
 
+    await page.getByRole('button', {name: 'Add'}).click();
 
+    // fill in registration form
+    await page.getByPlaceholder('First Name').fill('Adam');
+    await page.getByPlaceholder('Last Name').fill('Smith');
+    await page.getByPlaceholder('name@example.com').fill('adam123@yahoo.com');
+    await page.getByPlaceholder('Age').fill('25');
+    await page.getByPlaceholder('Salary').fill('45000');
+    await page.getByPlaceholder('Department').fill('Science');
 
+    // close form without submitting
+    await page.getByRole('button', {name: 'Close'}).click();
+
+    // verify modal closes
+    await expect(page.getByRole('dialog')).toBeHidden();
+    // verify no new row is added
+    await expect(page.locator('tbody tr')).toHaveCount(initialRowCount);
 
 
 });

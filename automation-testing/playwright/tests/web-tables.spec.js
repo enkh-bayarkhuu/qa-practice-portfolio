@@ -294,5 +294,19 @@ test('Verify cancelling form works', async ({page}) => {
     // verify no new row is added
     await expect(page.locator('tbody tr')).toHaveCount(initialRowCount);
 
+});
+
+
+test('Verify searching by age', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
+
+    // type age
+    await page.getByPlaceholder('Type to search').fill('45');
+
+    // verify the result
+    await expect(page.locator('tbody tr')).toHaveCount(1);
+    const aldenRow = page.locator('tbody tr').filter({hasText: 'Alden'});
+    await expect(aldenRow).toBeVisible();
 
 });
+

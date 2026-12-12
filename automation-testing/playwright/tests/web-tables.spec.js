@@ -236,3 +236,44 @@ test("Verify editing an employee's email", async ({page}) =>{
     await expect(updatedRow.locator('td').nth(3)).toHaveText('adam123@example.com');
 
 });
+
+
+test("Verify form rejects duplicate email addresses", async ({page}) =>{
+    
+    test.fail(); // Known bug: duplicate emails are accepted.
+    await page.goto('https://demoqa.com/webtables');
+
+    // count existing data rows 
+    const initialRowCount = await page.locator('tbody tr').count();
+
+    // verify Cierra's email already exists
+    await expect(page.locator('tbody tr').filter({hasText: 'cierra@example.com'})).toBeVisible();
+
+    await page.getByRole('button', {name: 'Add'}).click();
+
+
+    // fill in registration form with duplicate email
+    await page.getByPlaceholder('First Name').fill('Adam');
+    await page.getByPlaceholder('Last Name').fill('Smith');
+    await page.getByPlaceholder('name@example.com').fill('cierra@example.com');
+    await page.getByPlaceholder('Age').fill('25');
+    await page.getByPlaceholder('Salary').fill('45000');
+    await page.getByPlaceholder('Department').fill('Science');
+
+    await page.getByRole('button', {name: 'Submit'}).click();
+
+    // modal stays open
+    await expect(page.getByRole('dialog')).toBeVisible();
+
+    // no new data row is added
+    await expect(page.locator('tbody tr')).toHaveCount(initialRowCount);
+
+
+
+
+
+
+
+
+
+});

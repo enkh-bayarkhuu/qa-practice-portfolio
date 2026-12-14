@@ -310,3 +310,40 @@ test('Verify searching by age', async ({page}) => {
 
 });
 
+
+test('Verify editing a record preserves unchanged fields', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
+    
+    // count initial records
+    const initialRowCount = await page.locator('tbody tr').count();
+
+    // locate Alden's row using email
+    const aldenRow = page.locator('tbody tr').filter({hasText: 'alden@example.com'});
+
+    // click edit
+    await aldenRow.getByTitle('Edit').click();
+
+    // update first name only
+    await page.getByPlaceholder('First Name').fill('Adam');
+
+    await page.getByRole('button', {name: 'Submit'}).click();
+
+    // verify updated first name
+    await expect(aldenRow.locator('td').nth(0)).toHaveText('Adam');
+
+    // verify updated first name
+    await expect(aldenRow.locator('td').nth(0)).toHaveText('Adam');
+
+    // verify other fields are unchanged
+    await expect(aldenRow.locator('td').nth(1)).toHaveText('Cantrell');
+    await expect(aldenRow.locator('td').nth(2)).toHaveText('45');
+    await expect(aldenRow.locator('td').nth(3)).toHaveText('alden@example.com');
+    await expect(aldenRow.locator('td').nth(4)).toHaveText('12000');
+    await expect(aldenRow.locator('td').nth(5)).toHaveText('Compliance');
+
+    // verify no records were added or removed
+    await expect(page.locator('tbody tr')).toHaveCount(initialRowCount);
+
+});
+
+

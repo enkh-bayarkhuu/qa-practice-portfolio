@@ -347,3 +347,42 @@ test('Verify editing a record preserves unchanged fields', async ({page}) => {
 });
 
 
+
+test('Verify editing a record while search is active', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
+
+    // search for Kierra
+    await page.getByPlaceholder('Type to search').fill('Kierra');
+
+    const kierraRow = page.locator('tbody tr').filter({hasText: 'Kierra'});
+    
+    // verify Kierra's email 
+    await expect(page.locator('tbody tr')).toHaveCount(1);
+    await expect(kierraRow).toBeVisible();
+    await expect(kierraRow.locator('td').nth(3)).toHaveText('kierra@example.com');
+
+    // edit Kierra's email
+    await kierraRow.getByTitle('Edit').click();
+
+    await page.getByPlaceholder('name@example.com').fill('new@example.com');
+
+    await page.getByRole('button', {name: 'Submit'}).click();
+
+    // verify updated email
+    await expect(kierraRow.locator('td').nth(3)).toHaveText('new@example.com');
+
+    // clear search
+    await page.getByPlaceholder('Type to search').clear();
+
+    // verify all records return
+    await expect(page.locator('tbody tr')).toHaveCount(3);
+
+    // verify updated record still exists
+    const updatedRow = page.locator('tbody tr').filter({hasText: 'new@example.com'});
+
+    await expect(updatedRow).toBeVisible();
+    await expect(updatedRow.locator('td').nth(0)).toHaveText('Kierra');
+
+    // verify old email no longer exists
+    await expect(page.locator('tbody tr').filter({hasText: 'kierra@example.com'})).toHaveCount(0);
+});

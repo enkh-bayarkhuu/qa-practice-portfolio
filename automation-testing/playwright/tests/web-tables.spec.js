@@ -419,3 +419,23 @@ test('Verify newly added records persist after page reload', async ({page}) => {
     await expect(reloadedAdamRow).toBeVisible();
 
 });
+
+
+test('Verify cancelling an edit preserves original data', async ({page}) => {
+    await page.goto('https://demoqa.com/webtables');
+    
+    const kierraRow = page.locator('tbody tr').filter({hasText: 'kierra@example.com'});
+
+    // change first name to Adam
+    await kierraRow.getByTitle('Edit').click();
+    await page.getByPlaceholder('First Name').fill('Adam');
+
+    // close without submitting
+    await page.getByRole('button', {name: 'Close'}).click();
+
+    // verify original name remains unchanged
+    await expect(kierraRow.locator('td').nth(0)).toHaveText('Kierra');
+
+});
+
+

@@ -347,7 +347,6 @@ test('Verify editing a record preserves unchanged fields', async ({page}) => {
 });
 
 
-
 test('Verify editing a record while search is active', async ({page}) => {
     await page.goto('https://demoqa.com/webtables');
 
@@ -381,8 +380,42 @@ test('Verify editing a record while search is active', async ({page}) => {
     const updatedRow = page.locator('tbody tr').filter({hasText: 'new@example.com'});
 
     await expect(updatedRow).toBeVisible();
+
     await expect(updatedRow.locator('td').nth(0)).toHaveText('Kierra');
 
     // verify old email no longer exists
     await expect(page.locator('tbody tr').filter({hasText: 'kierra@example.com'})).toHaveCount(0);
+});
+
+
+test('Verify newly added records persist after page reload', async ({page}) => {
+
+    test.fail(); // known limitation: records disappear after reload
+
+    await page.goto('https://demoqa.com/webtables');
+
+    await page.getByRole('button', {name: 'Add'}).click();
+
+    // fill in registration form
+    await page.getByPlaceholder('First Name').fill('Adam');
+    await page.getByPlaceholder('Last Name').fill('Smith');
+    await page.getByPlaceholder('name@example.com').fill('adam123@yahoo.com');
+    await page.getByPlaceholder('Age').fill('25');
+    await page.getByPlaceholder('Salary').fill('45000');
+    await page.getByPlaceholder('Department').fill('Science');
+
+    // submit form
+    await page.getByRole('button', {name: 'Submit'}).click();
+
+    // verify record was initially added
+    const adamRow = page.locator('tbody tr').filter({hasText: 'adam123@yahoo.com'});
+    await expect(adamRow).toBeVisible();
+
+    // reload page
+    await page.reload();
+    
+    // verify record still exists
+    const reloadedAdamRow = page.locator('tbody tr').filter({hasText: 'adam123@yahoo.com'});
+    await expect(reloadedAdamRow).toBeVisible();
+
 });

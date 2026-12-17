@@ -122,4 +122,36 @@ test('Verify right-clicking Double Click Me does not trigger a confirmation mess
 });
 
 
+test('Verify confirmation messages are not displayed before any interaction', async ({page}) => {
+    await page.goto('https://demoqa.com/buttons');
 
+    // verify no click confirmation messages appear in the beginning
+    await expect(page.getByText('You have done a right click')).not.toBeVisible();
+    await expect(page.getByText('You have done a double click')).not.toBeVisible();
+    await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
+});
+
+
+test('Verify all three confirmation messages visible at once', async ({page}) => {
+    await page.goto('https://demoqa.com/buttons');
+
+    // click on the Click Me button
+    await page.getByRole('button', { name: 'Click Me', exact: true }).click();
+    // verify the correct confirmation message appears
+    await expect(page.getByText('You have done a dynamic click')).toBeVisible();
+
+    // double-click on the Double Click Me button
+    await page.getByRole('button', {name: 'Double Click Me'}).dblclick();
+    // verify the correct confirmation message appears
+    await expect(page.getByText('You have done a double click')).toBeVisible();
+
+    // right click on the Right Click Me button
+    await page.getByRole('button', { name: 'Right Click Me', exact: true }).click({button: 'right'});
+    // verify the correct confirmation message appears
+    await expect(page.getByText('You have done a right click')).toBeVisible();
+
+    // verify all confirmation messages appear simultaneously
+    await expect(page.getByText('You have done a right click')).toBeVisible();
+    await expect(page.getByText('You have done a double click')).toBeVisible();
+    await expect(page.getByText('You have done a dynamic click')).toBeVisible();
+});

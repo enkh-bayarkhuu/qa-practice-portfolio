@@ -59,7 +59,6 @@ test('Verify right-clicking Click Me does not trigger a confirmation message', a
     await expect(page.getByText('You have done a double click')).not.toBeVisible();
     await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
 
-
 });
 
 
@@ -74,7 +73,6 @@ test('Verify double-clicking Right Click Me does not trigger a confirmation mess
     await expect(page.getByText('You have done a double click')).not.toBeVisible();
     await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
 
-
 });
 
 
@@ -88,7 +86,6 @@ test('Verify left-clicking Right Click Me does not trigger a confirmation messag
     await expect(page.getByText('You have done a right click')).not.toBeVisible();
     await expect(page.getByText('You have done a double click')).not.toBeVisible();
     await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
-
 
 });
 
@@ -129,6 +126,7 @@ test('Verify confirmation messages are not displayed before any interaction', as
     await expect(page.getByText('You have done a right click')).not.toBeVisible();
     await expect(page.getByText('You have done a double click')).not.toBeVisible();
     await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
+
 });
 
 
@@ -154,4 +152,31 @@ test('Verify all three confirmation messages visible at once', async ({page}) =>
     await expect(page.getByText('You have done a right click')).toBeVisible();
     await expect(page.getByText('You have done a double click')).toBeVisible();
     await expect(page.getByText('You have done a dynamic click')).toBeVisible();
+
 });
+
+
+test('Verify confirmation message using their element IDs', async ({page}) => {
+    await page.goto('https://demoqa.com/buttons');
+
+    // click on the Click Me button
+    await page.getByRole('button', { name: 'Click Me', exact: true }).click();
+    // verify the correct confirmation message appears
+    await expect(page.locator('#dynamicClickMessage')).toBeVisible();
+    await expect(page.locator('#dynamicClickMessage')).toHaveText('You have done a dynamic click');
+
+    // double click on the Double Click Me button
+    await page.getByRole('button', { name: 'Double Click Me', exact: true }).dblclick();
+    // verify the correct confirmation message appears
+    await expect(page.locator('#doubleClickMessage')).toBeVisible();
+    await expect(page.locator('#doubleClickMessage')).toHaveText('You have done a double click');
+
+    // click on the Right Click Me button
+    await page.getByRole('button', { name: 'Right Click Me', exact: true }).click({button: 'right'});
+    // verify the correct confirmation message appears
+    await expect(page.locator('#rightClickMessage')).toBeVisible();
+    await expect(page.locator('#rightClickMessage')).toHaveText('You have done a right click');
+
+});
+
+

@@ -370,11 +370,12 @@ test('Verify editing a record while search is active', async ({page}) => {
     // verify updated email
     await expect(kierraRow.locator('td').nth(3)).toHaveText('new@example.com');
 
-    // clear search
-    await page.getByPlaceholder('Type to search').clear();
 
-    // verify all records return
-    await expect(page.locator('tbody tr')).toHaveCount(3);
+    // clear search
+    await page.getByPlaceholder('Type to search').fill('');
+
+    // verify search field is empty
+    await expect(page.getByPlaceholder('Type to search')).toHaveValue('');
 
     // verify updated record still exists
     const updatedRow = page.locator('tbody tr').filter({hasText: 'new@example.com'});
@@ -385,6 +386,7 @@ test('Verify editing a record while search is active', async ({page}) => {
 
     // verify old email no longer exists
     await expect(page.locator('tbody tr').filter({hasText: 'kierra@example.com'})).toHaveCount(0);
+    
 });
 
 

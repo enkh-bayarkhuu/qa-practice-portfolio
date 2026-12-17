@@ -59,6 +59,7 @@ test('Verify right-clicking Click Me does not trigger a confirmation message', a
     await expect(page.getByText('You have done a double click')).not.toBeVisible();
     await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
 
+
 });
 
 
@@ -72,6 +73,7 @@ test('Verify double-clicking Right Click Me does not trigger a confirmation mess
     await expect(page.getByText('You have done a right click')).not.toBeVisible();
     await expect(page.getByText('You have done a double click')).not.toBeVisible();
     await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
+
 
 });
 
@@ -87,6 +89,37 @@ test('Verify left-clicking Right Click Me does not trigger a confirmation messag
     await expect(page.getByText('You have done a double click')).not.toBeVisible();
     await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
 
+
 });
+
+
+
+test('Verify left-clicking Double Click Me does not trigger a confirmation message', async ({page}) => {
+    await page.goto('https://demoqa.com/buttons');
+
+    // perform a left click on the Double Click Me button
+    await page.getByRole('button', {name: 'Double Click Me', exact: true}).click();
+
+    // verify no click confirmation messages appear
+    await expect(page.getByText('You have done a right click')).not.toBeVisible();
+    await expect(page.getByText('You have done a double click')).not.toBeVisible();
+    await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
+
+});
+
+
+test('Verify right-clicking Double Click Me does not trigger a confirmation message', async ({page}) => {
+    await page.goto('https://demoqa.com/buttons');
+
+    // perform a right click on the Double Click Me button
+    await page.getByRole('button', {name: 'Double Click Me', exact: true}).click({button: 'right'});
+
+    // verify no click confirmation messages appear
+    await expect(page.getByText('You have done a right click')).not.toBeVisible();
+    await expect(page.getByText('You have done a double click')).not.toBeVisible();
+    await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
+
+});
+
 
 

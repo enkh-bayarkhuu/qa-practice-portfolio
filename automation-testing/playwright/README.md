@@ -43,6 +43,36 @@ This folder contains my practice projects as I learn automated testing using Pla
 - Selecting Yes using its associated label
 - Pressing Space selects a focused radio button
 
+### Web Tables (DemoQA)
+
+**Record Creation & Form Validation**
+- Adding a new employee record with valid information
+- Verifying submitted employee information appears correctly in the table
+- Attempting to submit an empty form (expected failure)
+- Verifying required fields in the registration form
+- Attempting to submit numeric characters in name fields (expected failure)
+- Verifying email fields reject invalid email formats
+
+**Search Functionality**
+- Searching for an employee by first name
+- Searching with no matching results
+- Clearing the search field to display all records
+- Searching for an employee using uppercase letters (case-insensitive search)
+
+**Record Management**
+- Attempting to delete all employee records (expected failure)
+- Editing an employee's first name
+- Editing an employee's email address
+- Verifying unchanged fields are preserved when editing a record
+- Cancelling a new record form without submitting
+- Cancelling an edit while preserving the original data
+
+**Additional Scenarios & Known Limitations**
+- Searching for an employee by age
+- Attempting to submit duplicate email addresses (expected failure)
+- Editing a record while search is active (temporarily skipped due to inconsistent behavior)
+- Verifying newly added records persist after page reload (expected failure)
+
   
 ## How to run the tests
 

@@ -180,3 +180,16 @@ test('Verify confirmation message using their element IDs', async ({page}) => {
 });
 
 
+test('Verify button activation using keyboard navigation', async ({page}) => {
+    await page.goto('https://demoqa.com/buttons');
+
+    // focus on the Click Me button and activate using Enter
+    await page.getByRole('button', { name: 'Click Me', exact: true }).focus();
+    await page.keyboard.press('Enter');
+
+    // verify the correct confirmation message appears
+    await expect(page.locator('#dynamicClickMessage')).toBeVisible();
+    await expect(page.locator('#dynamicClickMessage')).toHaveText('You have done a dynamic click');
+
+});
+

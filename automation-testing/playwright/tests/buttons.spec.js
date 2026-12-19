@@ -219,3 +219,54 @@ test('Verify mouse interactions with Shift modifier', async ({page}) => {
     await expect(page.locator('#rightClickMessage')).toHaveText('You have done a right click');
 
 });
+
+
+test('Verify repeated clicks do not duplicate confirmation messages', async ({page}) => {
+    await page.goto('https://demoqa.com/buttons');
+
+    const singleClick = page.getByRole('button', {name: 'Click Me', exact: true });
+
+    // click on the Click Me button multiple times
+    await singleClick.click();
+    await singleClick.click();
+    await singleClick.click();
+
+    // verify no duplicate confirmation messages
+    await expect(page.locator('#dynamicClickMessage')).toHaveCount(1);
+    
+    // verify the confirmation message is visible and correct
+    await expect(page.locator('#dynamicClickMessage')).toBeVisible();
+    await expect(page.locator('#dynamicClickMessage')).toHaveText('You have done a dynamic click');
+
+    const doubleClick = page.getByRole('button', {name: 'Double Click Me', exact: true });
+
+    // click on the Double Click Me button multiple times
+    await doubleClick.dblclick();
+    await doubleClick.dblclick();
+    await doubleClick.dblclick();
+
+    // verify no duplicate confirmation message
+    await expect(page.locator('#doubleClickMessage')).toHaveCount(1);
+
+    // verify the confirmation message is visible and correct
+    await expect(page.locator('#doubleClickMessage')).toBeVisible();
+    await expect(page.locator('#doubleClickMessage')).toHaveText('You have done a double click');
+
+    const rightClick = page.getByRole('button', {name: 'Right Click Me', exact: true });
+
+    // click on the Right Click Me button multiple times
+    await rightClick.click({button: 'right'});
+
+    // verify the confirmation message is visible and correct
+    await rightClick.click({button: 'right'});
+    await rightClick.click({button: 'right'});
+
+    // verify no duplicate confirmation message
+    await expect(page.locator('#rightClickMessage')).toHaveCount(1);
+
+    // verify the confirmation message is visible and correct
+    await expect(page.locator('#rightClickMessage')).toBeVisible();
+    await expect(page.locator('#rightClickMessage')).toHaveText('You have done a right click');
+
+});
+

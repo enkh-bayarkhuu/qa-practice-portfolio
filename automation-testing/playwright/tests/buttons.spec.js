@@ -287,3 +287,26 @@ test('Verify button activation using Space key', async ({page}) => {
 });
 
 
+test('Verify confirmation messages reset after page reload', async ({page}) => {
+    await page.goto('https://demoqa.com/buttons');
+
+    // trigger all three confirmation messages
+    await page.getByRole('button', {name: 'Click Me', exact: true }).click();
+    await page.getByRole('button', {name: 'Double Click Me', exact: true }).dblclick();
+    await page.getByRole('button', {name: 'Right Click Me', exact: true }).click({button: 'right'});
+
+    // verify all confirmation messages appear 
+    await expect(page.getByText('You have done a right click')).toBeVisible();
+    await expect(page.getByText('You have done a double click')).toBeVisible();
+    await expect(page.getByText('You have done a dynamic click')).toBeVisible();
+
+    // reload the page
+    await page.reload();
+
+    // verify no confirmation messages appear
+    await expect(page.getByText('You have done a right click')).not.toBeVisible();
+    await expect(page.getByText('You have done a double click')).not.toBeVisible();
+    await expect(page.getByText('You have done a dynamic click')).not.toBeVisible();
+
+});
+

@@ -10,38 +10,48 @@ This folder contains my practice projects as I learn automated testing using Pla
 ## What’s covered
 
 ### Text Box (DemoQA)
+
+**Form Submission & Validation**
 - Successful form submission with valid data
 - Empty form submission (no output shown)
 - Invalid email format validation
-- Full Name field edge cases:
-  - Whitespace-only input (known bug – currently accepted)
-  - Symbol-only input (known bug – currently accepted)
+
+**Input Edge Cases & Known Bugs**
+- Whitespace-only Full Name input (known bug – currently accepted)
+- Symbol-only Full Name input (known bug – currently accepted)
 
 ### Check Box (DemoQA)
-- Selecting Home checks all child checkboxes
-- Deselecting Home unchecks all children
-- Selecting only Desktop leaves Home in indeterminate state
-- Clicking Home twice returns it to unchecked
-- Deselecting one child does not affect others
-- Rapid clicking toggles state correctly
-- Selecting Documents folder only affects its children and Home
-- Selecting all children individually checks the Home folder
+
+**Parent-Child Checkbox Behavior**
+- Selecting or deselecting Home updates all child checkboxes
 - Selecting Home after a partial selection checks all children
+- Selecting all children individually checks the Home folder
+- Selecting only Desktop leaves Home in an indeterminate state
+- Deselecting one child does not affect other selections
+
+**Folder Selection & State Management**
+- Selecting Documents affects only its children and Home
+- Clicking Home twice returns it to unchecked
+- Rapid clicking toggles checkbox states correctly
 
 ### Radio Button (DemoQA)
-- Selecting Yes successfully checks the radio button
-- Selecting Impressive deselects Yes
-- Verifying No radio button is disabled
-- Attempting to select disabled No radio button (expected failure)
-- Switching between Yes and Impressive multiple times
-- Verifying selection result messages update correctly
-- Selecting Impressive as the initial choice
+
+**Selection & Default State**
+- Selecting Yes or Impressive successfully checks the corresponding radio button
+- Switching between Yes and Impressive multiple times updates the selection correctly
 - Verifying no radio button is selected by default
-- ArrowRight moves selection from Yes to Impressive
-- ArrowLeft moves selection from Impressive to Yes
-- Verifying result messages update after multiple selections
+- Verifying Impressive can be selected as the initial choice
+- Verifying the No radio button is disabled
+- Attempting to select the disabled No radio button (expected failure)
+
+**Selection Results & Label Interaction**
+- Verifying result messages update correctly after selections
 - Selecting Yes using its associated label
-- Pressing Space selects a focused radio button
+
+**Keyboard Interaction**
+- Using ArrowRight to move selection from Yes to Impressive
+- Using ArrowLeft to move selection from Impressive to Yes
+- Pressing Space to select a focused radio button
 
 ### Web Tables (DemoQA)
 
@@ -72,6 +82,29 @@ This folder contains my practice projects as I learn automated testing using Pla
 - Attempting to submit duplicate email addresses (expected failure)
 - Editing a record while search is active (temporarily skipped due to inconsistent behavior)
 - Verifying newly added records persist after page reload (expected failure)
+
+### Buttons (DemoQA)
+
+**Mouse Interaction & Confirmation Messages**
+- Verifying single-click displays the correct confirmation message
+- Verifying double-click displays the correct confirmation message
+- Verifying right-click displays the correct confirmation message
+- Verifying incorrect mouse interactions do not trigger confirmation messages (left-click, right-click, and double-click)
+- Verifying confirmation messages are not displayed before any interaction
+- Verifying all three confirmation messages can appear simultaneously
+
+**Element Verification & Repeated Interactions**
+- Verifying confirmation messages using their element IDs and expected text
+- Verifying repeated clicks do not create duplicate confirmation messages
+- Verifying confirmation messages remain visible and correct after repeated interactions
+
+**Keyboard & Modifier Key Testing**
+- Verifying button activation using Enter
+- Verifying button activation using Space
+- Verifying mouse interactions while holding the Shift modifier key
+
+**Page State & Reset**
+- Verifying confirmation messages disappear after page reload
 
   
 ## How to run the tests

@@ -23,8 +23,8 @@ I’m using it to practise writing clear documentation, exploring different test
 - **API Testing:** Test cases and results using Postman (JSONPlaceholder and Postman Echo)
 - **DemoQA:** Manual testing practice with test cases and bug reports
 - **Exploratory Testing:** Issues and unexpected behaviour found while using real apps, websites, and devices
-- **Automation Testing:** Playwright (JavaScript) tests for DemoQA pages (Text Box, Check Box, and more)
-
+- **Automation Testing:** Playwright (JavaScript) tests for DemoQA pages, with GitHub Actions for continuous integration and automated HTML test reports
+  
 ## Tools & Platforms
 
 - **Playwright** — Browser automation (JavaScript)

@@ -24,7 +24,21 @@ I’m using it to practise writing clear documentation, exploring different test
 - **DemoQA:** Manual testing practice with test cases and bug reports
 - **Exploratory Testing:** Issues and unexpected behaviour found while using real apps, websites, and devices
 - **Automation Testing:** Playwright (JavaScript) tests for DemoQA pages, with GitHub Actions for continuous integration and automated HTML test reports
-  
+
+## Repository Structure
+
+```
+qa-practice-portfolio/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml       # GitHub Actions CI workflow
+├── manual-testing/              # Manual testing projects
+├── api-testing/                 # API testing projects
+├── automation-testing/
+│   └── playwright/              # Playwright automation project
+└── README.md
+```
+
 ## Tools & Platforms
 
 - **Playwright** — Browser automation (JavaScript)

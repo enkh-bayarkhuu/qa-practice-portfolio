@@ -1,0 +1,75 @@
+# Check Box – Automation Test Cases
+
+**Application:** [DemoQA Check Box](https://demoqa.com/checkbox)  
+**Automation Tool:** Playwright   
+**Automation Code:** [check-box.spec.js](../playwright/tests/check-box.spec.js)
+
+## Test Cases
+
+### AUTO-TC-001: Verify Home checkbox selects all child checkboxes
+
+**Objective:** Verify that selecting the Home folder automatically selects all child folders.
+
+**Test Data:** Select the Home folder
+
+**Expected Result:** The Home folder and all its child folders should be checked.
+
+**Actual Result:** The Home folder and all its child folders are checked.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-002: Verify Home checkbox deselects all children checkboxes
+
+**Objective:** Verify that deselecting the Home folder automatically deselects all child folders.
+
+**Test Data:** Select and then deselect the Home folder.
+
+**Expected Result:** The Home folder and all its child folders should be unchecked.
+
+**Actual Result:** The Home folder and all its child folders are unchecked.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-003: Verify Desktop selection only
+
+**Objective:** Verify that selecting a child folder partially selects its parent without affecting sibling folders.
+
+**Test Data:** Select the Desktop folder
+
+**Expected Result:** The Desktop folder should be checked, the Home folder should be partially checked, and the other child folders should remain unchecked.
+
+**Actual Result:** The Desktop folder is checked, the Home folder is partially checked, and the other child folders remain unchecked.
+
+---
+
+### AUTO-TC-004: Verify clicking Home checkbox twice returns it to unchecked state
+
+**Objective:** Verify that clicking the Home checkbox twice returns it to its unchecked state.
+
+**Test Data:**
+- Select the Home folder
+- Deselect the Home folder
+
+**Expected Result:** The Home checkbox should be unchecked after the second click.
+
+**Actual Result:** The Home checkbox is unchecked after the second click.
+
+**Status:** Pass 
+
+### AUTO-TC-005: Verify deselecting one child does not affect other children
+
+**Objective:** Verify that deselecting one child folder does not affect the selection state of other child folders.
+
+**Test Data:**
+- Select the Home folder
+- Deselect the Desktop folder
+
+**Expected Result:** The Desktop folder should be unchecked, the Home folder should be partially checked, and the other child folders should remain checked.
+
+**Actual Result:** The Desktop folder is unchecked, the Home folder is partially checked, and the other child folders remain checked.
+
+**Status:** Pass 

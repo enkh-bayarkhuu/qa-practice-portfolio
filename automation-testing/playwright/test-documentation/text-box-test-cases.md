@@ -1,8 +1,8 @@
 # Text Box – Automation Test Cases
 
 **Application:** [DemoQA Text Box](https://demoqa.com/text-box)  
-**Automation Tool:** Playwright  
-**Test File:** `tests/text-box.spec.js`
+**Automation Tool:** Playwright   
+**Automation Code:** [text-box.spec.js](../tests/text-box.spec.js)
 
 ## Test Cases
 
@@ -68,3 +68,18 @@
 **Status:** Failed 
 
 **Observation:** Potential input validation issue. The application appears to accept whitespace-only input without validating the name.
+
+### AUTO-TC-005: Verify the Full Name Field When Entering a Symbol
+
+**Objective:** Verify that the Full Name field rejects a plus sign (+) as the input.
+
+**Test Data:**
+- Full Name: +
+
+**Expected Result:** The form should reject the input and prevent submission, displaying an appropriate validation message.
+
+**Actual Result:** The form accepts a plus sign (+) and displays the output section with the entered value.
+
+**Status:** Failed 
+
+**Observation:** Potential input validation issue. The application accepts a symbol as the full name without displaying a validation message.

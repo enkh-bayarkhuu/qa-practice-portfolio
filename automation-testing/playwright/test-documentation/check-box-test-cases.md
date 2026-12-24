@@ -73,3 +73,22 @@
 **Actual Result:** The Desktop folder is unchecked, the Home folder is partially checked, and the other child folders remain checked.
 
 **Status:** Pass 
+
+### AUTO-TC-006: Verify rapid clicks toggle checkbox state correctly
+
+**Objective:** Verify that rapidly clicking the Home checkbox multiple times correctly updates its selection state.
+
+**Test Data:**
+- Select the Home folder
+- Deselect the Home folder
+- Select the Home folder
+- Deselect the Home folder
+- Select the Home folder
+
+**Expected Result:** The Home folder should be checked after the final click.
+
+**Actual Result:** The Home folder is checked after the final click.
+
+**Status:** Pass 
+
+

@@ -111,7 +111,38 @@
 **Status:** Pass 
 
 ---
+### AUTO-TC-008: Verify selecting all children individually checks the Home folder
 
+**Objective:** Verify that selecting all child folders individually automatically checks the Home folder.
+
+**Test Data:**
+- Select the Desktop folder
+- Select the Documents folder
+- Select the Downloads folder
+  
+**Expected Result:** All child folders and the Home folder should be fully checked.
+
+**Actual Result:** All child folders and the Home folder are fully checked.
+
+**Status:** Pass 
+
+---
+### AUTO-TC-009: Verify selecting Home after partial selection checks all children
+
+**Objective:** Verify that selecting the Home folder after partial selection automatically checks all its child folders.
+
+**Test Data:**
+- Select the Desktop folder
+- Verify that the Home folder is partially checked
+- Select the Home folder
+
+**Expected Result:** The Home folder and all its child folders should be fully checked.
+
+**Actual Result:** The Home folder and all its child folders are fully checked.
+
+**Status:** Pass 
+
+---
 
 
 

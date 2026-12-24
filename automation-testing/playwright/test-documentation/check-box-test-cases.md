@@ -60,6 +60,8 @@
 
 **Status:** Pass 
 
+---
+
 ### AUTO-TC-005: Verify deselecting one child does not affect other children
 
 **Objective:** Verify that deselecting one child folder does not affect the selection state of other child folders.
@@ -73,6 +75,8 @@
 **Actual Result:** The Desktop folder is unchecked, the Home folder is partially checked, and the other child folders remain checked.
 
 **Status:** Pass 
+
+---
 
 ### AUTO-TC-006: Verify rapid clicks toggle checkbox state correctly
 
@@ -90,5 +94,24 @@
 **Actual Result:** The Home folder is checked after the final click.
 
 **Status:** Pass 
+
+---
+
+### AUTO-TC-007: Verify selecting Documents folder only affects its children and Home
+
+**Objective:** Verify that selecting the Documents folder selects its child folders and partially updates its parent without affecting unrelated sibling folders.
+
+**Test Data:**
+- Select the Documents folder
+
+**Expected Result:** The Documents folder and its child folders should be checked, the Home folder should be partially checked, and unrelated sibling folders should remain unchecked.
+
+**Actual Result:** The Documents folder and its child folders are checked, the Home folder is partially checked, and unrelated sibling folders remain unchecked.
+
+**Status:** Pass 
+
+---
+
+
 
 

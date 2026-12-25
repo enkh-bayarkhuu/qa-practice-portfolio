@@ -36,6 +36,36 @@
 
 ---
 
+### AUTO-TC-003: Verify No radio button is disabled
+
+**Objective:** Verify that the No radio button is disabled and cannot be selected.
+
+**Test Data:** Check whether the No radio button is disabled.
+
+**Expected Result:** The No radio button should be disabled and unavailable for selection.
+
+**Actual Result:** The No radio button is disabled and unavailable for selection.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-004: Verify switching between radio buttons multiple times
+
+**Objective:** Verify that selecting different radio buttons updates the selection correctly, leaving only the most recently selected option selected.
+
+**Test Data:** 
+- Select the Yes radio button
+- Select the Impressive radio button.
+- Select the Yes radio button
+- Select the Impressive radio button.
+
+**Expected Result:** The Impressive radio button should be selected, and the Yes radio button should be deselected. The No radio button should remain disabled.
+
+**Actual Result:** The Impressive radio button is selected, the Yes radio button is deselected, and the No radio button remains disabled.
+
+**Status:** Pass
+
 
 
 

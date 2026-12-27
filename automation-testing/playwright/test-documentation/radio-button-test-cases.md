@@ -2,7 +2,7 @@
 
 **Application:** [DemoQA Radio Button](https://demoqa.com/radio-button)  
 **Automation Tool:** Playwright   
-**Automation Code:** [radio-button.spec.js](../playwright/tests/radio-button.spec.js)
+**Automation Code:** [radio-button.spec.js](../tests/radio-button.spec.js)
 
 ## Test Cases
 
@@ -89,7 +89,7 @@
 **Objective:** Verify that the ArrowRight key moves the radio button selection to the next available option.
 
 **Test Data:** 
-- Select the Yes button.
+- Select the Yes radio button.
 - Press the ArrowRight key to move the selection to the Impressive radio button.
 
 **Expected Result:** The Impressive radio button should be selected, and the Yes radio button should be deselected.
@@ -98,6 +98,48 @@
 
 **Status:** Pass
 
+---
+
+### AUTO-TC-007: Verify selecting Impressive initially
+
+**Objective:** Verify that selecting the Impressive radio button displays the correct confirmation message.
+
+**Test Data:** Select the Impressive radio button.
+
+**Expected Result:** The Impressive radio button should be selected, and the message `You have selected Impressive` should be visible.
+
+**Actual Result:** The Impressive radio button is selected, and the message `You have selected Impressive` is visible.
+
+**Status:** Pass
+---
+
+### AUTO-TC-008: Verify no radio button is selected initially
+
+**Objective:** Verify that no radio button is selected and no confirmation message is displayed when the page first loads.
+
+**Test Data:** Open the Radio Button web page.
+
+**Expected Result:** No radio button should be selected, and all confirmation messages should be hidden.
+
+**Actual Result:** No radio button is selected, and all confirmation messages are hidden.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-009: Verify ArrowLeft moves selection to Yes
+
+**Objective:** Verify that the ArrowLeft key moves the radio button selection to the previous available option.
+
+**Test Data:** 
+- Select the Impressive radio button.
+- Press the ArrowLeft key to move the selection to the Yes radio button.
+
+**Expected Result:** The Yes radio button should be selected, and the Impressive radio button should be deselected.
+
+**Actual Result:** The Yes radio button is selected, and the Impressive radio button is deselected.
+
+**Status:** Pass
 
 
 

@@ -57,4 +57,50 @@
  **Status:** Fail
 
 ---
+### AUTO-TC-004: Verify email fields rejects invalid email format
+
+**Objective:** Verify that the email field rejects invalid email formats.
+
+**Test Data:** 
+- Click the Add button.
+- Enter an invalid email address such as `adam123`.
+- Fill in the remaining registration form fields with valid information.
+- Click Submit.
+
+**Expected Result:** The email field should reject the invalid email format, and no new record should be added to the web table.
+
+**Actual Result:** The email field rejected the invalid email format, and no new record was added to the web table. 
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-005: Verify searching by the first name
+
+**Objective:** Verify that searching by the first name displays only the matching record(s) in the web table.
+
+**Test Data:**  
+- Enter an existing first name, such as Kierra, in the search field.
+ 
+**Expected Result:** Only records matching the entered first name should be displayed.
+
+**Actual Result:** Only records matching the entered first name was displayed.
+
+**Status:** Pass
+
+---
+### AUTO-TC-006: Verify search with no matching results
+
+**Objective:** Verify that searching for a non-existing name does not display any matching records.
+
+**Test Data:** 
+- Enter a non-existing name, such as Adam, in the search field.
+
+**Expected Result:** No matching records should be displayed in the web table.
+
+**Actual Result:** No records were displayed in the web table.
+
+**Status:** Pass
+
+---
 

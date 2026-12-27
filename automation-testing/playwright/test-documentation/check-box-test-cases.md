@@ -2,7 +2,7 @@
 
 **Application:** [DemoQA Check Box](https://demoqa.com/checkbox)  
 **Automation Tool:** Playwright   
-**Automation Code:** [check-box.spec.js](../playwright/tests/check-box.spec.js)
+**Automation Code:** [check-box.spec.js](../tests/check-box.spec.js)
 
 ## Test Cases
 

@@ -141,5 +141,52 @@
 
 **Status:** Pass
 
+---
 
+### AUTO-TC-010: Verify result updates after multiple selections
+
+**Objective:** Verify that the displayed selection result updates correctly when switching between radio buttons multiple times.
+
+**Test Data:** 
+- Select the Yes radio button.
+- Select the Impressive radio button.
+- Select the Yes radio button.
+
+**Expected Result:** The Yes radio button should be selected, and the displayed result should show You have selected Yes.
+
+**Actual Result:** The Yes radio button is selected, and the displayed result shows You have selected Yes.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-011: Click Yes via label click
+
+**Objective:** Verify that the Yes radio button can be selected using its associated label.
+
+**Test Data:** Select the Yes radio button using its label.
+
+**Expected Result:** The Yes radio button should be selected, and the message `You have selected Yes` should be visible.
+
+**Actual Result:** The Yes radio button is selected, and the message `You have selected Yes` is visible.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-012: Space key selects a focused radio
+
+**Objective:** Verify that pressing the Space key selects a focused radio button.
+
+**Test Data:** 
+- Focus on the Impressive radio button.
+- Press the Space key.
+
+**Expected Result:** The Impressive radio button should be selected, and the message `You have selected Impressive` should be visible.
+
+**Actual Result:** The Impressive radio button is selected, and the message `You have selected Impressive` is visible.
+
+**Status:** Pass
+
+---
 

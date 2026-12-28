@@ -331,9 +331,6 @@ test('Verify editing a record preserves unchanged fields', async ({page}) => {
     // verify updated first name
     await expect(aldenRow.locator('td').nth(0)).toHaveText('Adam');
 
-    // verify updated first name
-    await expect(aldenRow.locator('td').nth(0)).toHaveText('Adam');
-
     // verify other fields are unchanged
     await expect(aldenRow.locator('td').nth(1)).toHaveText('Cantrell');
     await expect(aldenRow.locator('td').nth(2)).toHaveText('45');

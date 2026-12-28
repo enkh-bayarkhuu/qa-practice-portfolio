@@ -81,7 +81,7 @@
 **Objective:** Verify that searching by the first name displays only the matching record(s) in the web table.
 
 **Test Data:**  
-- Enter an existing first name, such as Kierra, in the search field.
+- Enter an existing first name, such as `Kierra`, in the search field.
  
 **Expected Result:** Only records matching the entered first name should be displayed.
 
@@ -96,7 +96,7 @@
 **Objective:** Verify that searching for a non-existing name does not display any matching records.
 
 **Test Data:** 
-- Enter a non-existing name, such as Adam, in the search field.
+- Enter a non-existing name, such as `Adam`, in the search field.
 
 **Expected Result:** No matching records should be displayed in the web table.
 
@@ -185,6 +185,7 @@
 **Status:** Pass
 
 ---
+
 ### AUTO-TC-012: Verify form rejects duplicate email addresses
 
 **Objective:** Verify that the registration form rejects email addresses that already exist in the web table.
@@ -200,5 +201,53 @@
 **Actual Result:** The form accepted the duplicate email address, and a new record was added to the web table.
 
 **Status:** Fail
+
+---
+
+### AUTO-TC-013: Verify cancelling form works
+
+**Objective:** Verify that cancelling the registration form does not add a new record to the web table.
+
+**Test Data:** 
+- Click the Add button.
+- Fill in all registration form fields with valid information.
+- Click the Close button.
+ 
+**Expected Result:** The form should close without adding a new record to the web table.
+
+**Actual Result:** The form closed without adding a new record to the web table.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-014: Verify searching by age
+
+**Objective:** Verify that searching by age displays only the matching record(s) in the web table.
+
+**Test Data:**  
+- Enter an existing age, such as `45`, in the search field.
+ 
+**Expected Result:** Only records matching the entered age should be displayed.
+
+**Actual Result:** Only records matching the entered age was displayed.
+
+**Status:** Pass
+
+---
+### AUTO-TC-015: Verify editing a record preserves unchanged fields
+
+**Objective:** Verify that editing a record updates the selected field while preserving the values of all other fields.
+
+**Test Data:**  
+- Locate Alden's record using his email address.
+- Change his first name to `Adam`.
+- Submit the changes.
+ 
+**Expected Result:** Alden's first name should be changed to `Adam`, while all remaining fields should retain their original values.
+
+**Actual Result:** Alden's name was updated to `Adam`, while all remaining fields retained their original values.
+
+**Status:** Pass
 
 ---

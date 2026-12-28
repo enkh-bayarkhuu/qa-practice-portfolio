@@ -57,6 +57,7 @@
  **Status:** Fail
 
 ---
+
 ### AUTO-TC-004: Verify email fields rejects invalid email format
 
 **Objective:** Verify that the email field rejects invalid email formats.
@@ -89,6 +90,7 @@
 **Status:** Pass
 
 ---
+
 ### AUTO-TC-006: Verify search with no matching results
 
 **Objective:** Verify that searching for a non-existing name does not display any matching records.
@@ -99,6 +101,52 @@
 **Expected Result:** No matching records should be displayed in the web table.
 
 **Actual Result:** No records were displayed in the web table.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-007: Verify clearing the search shows all names
+
+**Objective:** Verify that clearing the search field restores all records in the web table.
+
+**Test Data:** 
+- Enter an existing name, such as `Kierra`, in the search field.
+- Clear the search field.
+
+**Expected Result:** All records should be displayed again after clearing the search field.
+
+**Actual Result:** All records were displayed again after clearing the search field.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-008: Verify users can delete all records
+
+**Objective:**  Verify that all records can be successfully deleted from the web table.
+
+**Test Data:** 
+- Delete all existing records one by one using the Delete button.
+
+**Expected Result:** All records should be deleted, leaving the web table empty.
+
+**Actual Result:** Two records remained in the web table despite repeated attempts to delete them.
+
+**Status:** Fail
+
+---
+
+### AUTO-TC-009: Verify search is case-insensitive
+
+**Objective:** Verify that searching for a name using uppercase letters still displays the matching record.
+
+**Test Data:** 
+- Search for `ALDEN` using uppercase letters.
+
+**Expected Result:** Alden's record should be displayed in the search results.
+
+**Actual Result:** Alden's record was displayed in the search results.
 
 **Status:** Pass
 

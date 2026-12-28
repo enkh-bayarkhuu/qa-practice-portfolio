@@ -152,3 +152,53 @@
 
 ---
 
+### AUTO-TC-010: Verify editing an employee's first name
+
+**Objective:** Verify that an employee's first name can be successfully edited.
+
+**Test Data:** 
+- Locate Alden's record using his email address.
+- Change his first name to `Adam`.
+- Submit the changes.
+ 
+**Expected Result:** Alden's first name should be updated to `Adam` in the web table.
+
+**Actual Result:** Alden's first name was successfully to `Adam` in the web table.
+
+**Status:** Pass
+
+---
+
+### AUTO-TC-011: Verify editing an employee's email
+
+**Objective:** Verify that an employee's email address can be successfully updated.
+
+**Test Data:** 
+- Locate Cierra's record using her original email address.
+- Change her email address to `adam123@yahoo.com`.
+- Submit the changes.
+ 
+**Expected Result:** Cierra's email address should be updated to `adam123@yahoo.com` in the web table.
+
+**Actual Result:** Cierra's email address was successfully updated to `adam123@yahoo.com` in the web table.
+
+**Status:** Pass
+
+---
+### AUTO-TC-012: Verify form rejects duplicate email addresses
+
+**Objective:** Verify that the registration form rejects email addresses that already exist in the web table.
+
+**Test Data:** 
+- Click the Add button.
+- Fill in all registration form with valid information.
+- Enter an existing email address, such as `cierra@example.com`.
+- Click Submit.
+ 
+**Expected Result:** The form should reject the duplicate email address, and no new record should be added to the web table.
+
+**Actual Result:** The form accepted the duplicate email address, and a new record was added to the web table.
+
+**Status:** Fail
+
+---

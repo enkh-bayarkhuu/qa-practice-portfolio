@@ -435,6 +435,14 @@ test('Verify cancelling an edit preserves original data', async ({page}) => {
     // verify original name remains unchanged
     await expect(kierraRow.locator('td').nth(0)).toHaveText('Kierra');
 
+    // verify the remaining fields are unchanged
+    await expect(kierraRow.locator('td').nth(1)).toHaveText('Gentry');
+    await expect(kierraRow.locator('td').nth(2)).toHaveText('29');
+    await expect(kierraRow.locator('td').nth(3)).toHaveText('kierra@example.com');
+    await expect(kierraRow.locator('td').nth(4)).toHaveText('2000');
+    await expect(kierraRow.locator('td').nth(5)).toHaveText('Legal');
+
+
 });
 
 

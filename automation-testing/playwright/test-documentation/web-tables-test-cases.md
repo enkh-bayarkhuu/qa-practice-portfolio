@@ -251,3 +251,37 @@
 **Status:** Pass
 
 ---
+### AUTO-TC-016: Verify newly added records persist after page reload
+
+**Objective:** Verify that newly added records remain in the web table after reloading the page.
+
+**Test Data:**  
+- Click the Add button.
+- Fill in all registration form fields with valid information. 
+- Click the Submit button.
+- Verify that the new record appears in the web table.
+- Reload the page.
+    
+**Expected Result:** The newly added record should remain visible in the web table after reloading the page.
+
+**Actual Result:** The new record initially appeared in the web table but disappeared after reloading the page.
+
+**Status:** Fail
+
+---
+### AUTO-TC-017: Verify cancelling an edit preserves original data
+
+**Objective:** Verify that cancelling an edit does not modify the original record.
+
+**Test Data:**  
+- Locate Kierra's record using her email address.
+- Change her first name to `Adam`.
+- Click the Close button without submitting any changes.
+ 
+**Expected Result:** Kierra's first name should be remain unchanged, and the original record should be preserved.
+
+**Actual Result:** Kierra's first name remained unchanged, and the original record was preserved.
+
+**Status:** Pass
+
+---

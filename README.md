@@ -36,6 +36,7 @@ qa-practice-portfolio/
 ├── api-testing/                 # API testing projects
 ├── automation-testing/
 │   └── playwright/              # Playwright automation project
+├── exploratory-testing/         # Exploratory testing notes and findings
 └── README.md
 ```
 

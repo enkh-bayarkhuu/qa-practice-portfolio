@@ -1,0 +1,16 @@
+{
+  "name": "jsonplaceholder",
+  "version": "1.0.0",
+  "description": "API testing practice using JSONPlaceholder.",
+  "main": "index.js",
+  "scripts": {
+    "test:api": "newman run collections/jsonplaceholder-automation.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "newman": "^6.2.3"
+  }
+}

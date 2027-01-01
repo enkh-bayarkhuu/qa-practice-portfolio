@@ -6,9 +6,9 @@ Manual + automation QA practice portfolio — test cases, bug reports, API testi
 
 ## About This Project
 
-This repository is where I’m building practical QA skills. It started with manual testing (test cases, bug reports, exploratory testing) and has grown to include API testing with Postman and automated tests with Playwright.
+This repository contains hands-on QA testing projects covering manual testing, exploratory testing, API testing, and test automation.
 
-I'm using this portfolio to practise writing clear test documentation, explore different testing approaches, and develop automation skills to better understand both manual and automated testing.
+It documents my progress in software quality assurance through practical test cases, bug reports, API validation, and automated browser tests. Each project focuses on applying testing techniques, identifying unexpected behaviour, and documenting results clearly.
 
 ## Objectives
  
@@ -46,7 +46,6 @@ qa-practice-portfolio/
 - **Postman** — API testing (GET, POST, PATCH, headers, different body formats)
 - **DemoQA** — Manual and automated testing practice
 - **Git & GitHub** — Version control and sharing the portfolio
-- **Notion** — Organizing test cases, results, and notes
 
  
 

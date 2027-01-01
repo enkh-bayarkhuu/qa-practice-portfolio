@@ -1,8 +1,7 @@
 # Automation Testing
 
-This folder contains my practice projects as I learn test automation.
+This folder contains automated testing projects focused on validating web application functionality using browser automation tools.
 
 ## Projects
 
-- **[Playwright](./playwright)** — Browser automation tests written in JavaScript (currently focused on DemoQA)
-
+- **[Playwright](./playwright)** — Automated browser tests written in JavaScript using Playwright. Currently focused on testing DemoQA components, including text boxes, buttons, checkboxes, radio buttons, and web tables. Includes test documentation, HTML reports, and GitHub Actions integration for automated test execution.
